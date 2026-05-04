@@ -1,0 +1,92 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-mmu-light text-mmu-dark;
+  }
+}
+.createWhite{
+    color: white;
+}
+.createWhite:hover{
+  color: white !important;
+}
+@layer components {
+  .btn-primary {
+    @apply bg-mmu-yellow hover:bg-yellow-500 text-mmu-dark font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-mmu;
+  }
+  
+  .btn-secondary {
+    @apply bg-mmu-dark hover:bg-gray-700 text-mmu-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-mmu;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-mmu-dark text-mmu-dark hover:bg-mmu-dark hover:text-mmu-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-mmu-yellow focus:border-transparent transition-colors duration-200 bg-white;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-mmu-lg border border-gray-100;
+  }
+  
+  .form-container {
+    @apply max-w-2xl mx-auto p-8 card;
+  }
+  
+  .admin-container {
+    @apply max-w-7xl mx-auto p-6;
+  }
+  
+  .nav-link {
+    @apply text-mmu-dark hover:text-mmu-yellow transition-colors duration-200 font-medium;
+  }
+  
+  .nav-link-active {
+    @apply text-mmu-yellow font-semibold;
+  }
+  
+  .table-header {
+    @apply bg-mmu-dark text-mmu-white font-semibold;
+  }
+  
+  .table-row {
+    @apply border-b border-gray-200 hover:bg-gray-50 transition-colors duration-200;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .badge-warning {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .badge-error {
+    @apply bg-red-100 text-red-800;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-mmu-dark to-mmu-yellow bg-clip-text text-transparent;
+  }
+  
+  .shadow-glow {
+    box-shadow: 0 0 20px rgba(247, 207, 68, 0.3);
+  }
+}

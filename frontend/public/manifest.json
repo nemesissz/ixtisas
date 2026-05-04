@@ -1,0 +1,8 @@
+{
+  "short_name": "İxtisas Seçimi",
+  "name": "MMU İxtisas Seçimi Sistemi",
+  "start_url": "/secim/",
+  "display": "standalone",
+  "theme_color": "#252F3E",
+  "background_color": "#ffffff"
+}

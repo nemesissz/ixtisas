@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/secim/static/css/main.bd7a55ed.css",
+    "main.js": "/secim/static/js/main.6a07b104.js",
+    "static/media/fon.png": "/secim/static/media/fon.a58082b7ac608d405dd6.png",
+    "static/media/MMU Logo 3d.png": "/secim/static/media/MMU Logo 3d.db5d020db24e1a726d27.png",
+    "index.html": "/secim/index.html",
+    "main.bd7a55ed.css.map": "/secim/static/css/main.bd7a55ed.css.map",
+    "main.6a07b104.js.map": "/secim/static/js/main.6a07b104.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bd7a55ed.css",
+    "static/js/main.6a07b104.js"
+  ]
+}

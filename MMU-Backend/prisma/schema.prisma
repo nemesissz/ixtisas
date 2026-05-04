@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    Int      @id @default(autoincrement())
+  pagonNo               String   @unique @db.VarChar(20) // Yeni əlavə olundu
+  finCode               String   @unique @db.VarChar(7) // 7C57M7U formatında
+  firstName             String   @db.VarChar(100)
+  lastName              String   @db.VarChar(100)
+  fatherName            String   @db.VarChar(100)
+  militarySpecialtyId   Int
+  civilSpecialtyId      Int
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  // Relations
+  militarySpecialty     MilitarySpecialty @relation(fields: [militarySpecialtyId], references: [id])
+  civilSpecialty        CivilSpecialty @relation(fields: [civilSpecialtyId], references: [id])
+
+  @@map("users")
+}
+
+model MilitarySpecialty {
+  id                    Int      @id @default(autoincrement())
+  name                  String   @unique @db.VarChar(200)
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relations
+  users                 User[]
+  civilSpecialties      MilitaryCivilDependency[]
+
+  @@map("military_specialties")
+}
+
+model CivilSpecialty {
+  id                    Int      @id @default(autoincrement())
+  name                  String   @unique @db.VarChar(200)
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  // Relations
+  users                 User[]
+  militarySpecialties   MilitaryCivilDependency[]
+
+  @@map("civil_specialties")
+}
+
+// Hərbi və mülki ixtisaslar arasındakı asılılıq
+model MilitaryCivilDependency {
+  id                    Int      @id @default(autoincrement())
+  militarySpecialtyId   Int
+  civilSpecialtyId      Int
+  createdAt             DateTime @default(now())
+
+  // Relations
+  militarySpecialty     MilitarySpecialty @relation(fields: [militarySpecialtyId], references: [id], onDelete: Cascade)
+  civilSpecialty        CivilSpecialty @relation(fields: [civilSpecialtyId], references: [id], onDelete: Cascade)
+
+  @@unique([militarySpecialtyId, civilSpecialtyId])
+  @@map("military_civil_dependencies")
+}
+
+model Admin {
+  id                    Int      @id @default(autoincrement())
+  username              String   @unique @db.VarChar(100)
+  password              String   @db.VarChar(255)
+  isActive              Boolean  @default(true)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@map("admins")
+}
